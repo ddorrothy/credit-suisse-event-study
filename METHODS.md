@@ -41,13 +41,13 @@ Keep the source workbooks in a folder outside the repository. The study uses the
 | `daily_stock_returns_v3.xlsx` | `Results` | ISIN, trading date and daily bank return |
 | `stoxx_600_daily_returns_v2.xlsx` | `Results` | Trading date and daily market return |
 
-The [input definitions](analysis/event_study.py) list the required column names. With the workbooks in a sibling folder named `thesis-data`, run the following command from the repository root after installing the [dependencies](requirements.txt).
+The [input definitions](event_study.py) list the required column names. With the workbooks in a sibling folder named `thesis-data`, run the following command from the repository root after installing the [dependencies](requirements.txt).
 
 ```bash
-python3 analysis/run.py --data-dir ../thesis-data
+python3 run.py --data-dir ../thesis-data
 ```
 
-The [runner](analysis/run.py) writes aggregate CSVs and the chart to `../local-results/`. The `private/` subfolder holds bank-level estimates, a size scatterplot and separate dated folders for 15 and 20 March. Keep this output outside the public project.
+The [runner](run.py) writes aggregate CSVs and the chart to `../local-results/`. The `private/` subfolder holds bank-level estimates, a size scatterplot and separate dated folders for 15 and 20 March. Keep this output outside the public project.
 
 ## Implementation notes
 

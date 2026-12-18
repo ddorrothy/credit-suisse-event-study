@@ -12,7 +12,7 @@ from figures import plot_events, plot_size
 from regressions import MODELS, diagnostics, regression_data, run_hc3_ols
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
 
 
 def full_analysis(folder: Path, output: Path):
@@ -96,7 +96,7 @@ def main():
         print("Re-estimated from the local workbooks.")
     else:
         print("Checking aggregate results only. Bank-level estimation requires --data-dir.")
-        tables = {name: pd.read_csv(ROOT / "results" / f"{name}.csv")
+        tables = {name: pd.read_csv(ROOT / f"{name}.csv")
                   for name in ("events", "daily", "regressions", "diagnostics")}
     verify(tables)
     output.mkdir(parents=True, exist_ok=True)
